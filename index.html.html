@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishva Kid's | Stylish Clothes for Little Stars — Mota Varachha, Surat</title>
+  <meta name="description" content="Krishva Kid's at G89-90, Prime Arcade, Nr. Lajamni Chowk, Mota Varachha, Surat offers trendy, comfy, and stylish clothing for boys and girls. Rated 5.0 on Google." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (playful headings) & Inter (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0B2D5C',
+            'navy-light': '#163F7A',
+            pink: '#E91E78',
+            'pink-hover': '#C81665',
+            'pink-soft': '#FDE8F2',
+            teal: '#009688',
+            'teal-soft': '#E6F5F3',
+            sunshine: '#F5A623',
+            'sunshine-soft': '#FEF5E4',
+            purple: '#7B3FA0',
+            'purple-soft': '#F3EBF8',
+            leaf: '#7BB62D',
+            'leaf-soft': '#F1F8E6',
+            cream: '#FFFDF9',
+            'cream-dark': '#F5F0E6',
+            muted: '#5A6270',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFDF9;
+      color: #0B2D5C;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+    /* Offset for sticky navigation bar so headings are never hidden */
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+    .blob-shape {
+      border-radius: 58% 42% 46% 54% / 50% 58% 42% 50%;
+    }
+    .card-hover {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(11, 45, 92, 0.16);
+    }
+    .nav-link.is-active {
+      color: #E91E78;
+      background-color: #FDE8F2;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.26s ease forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-soft selection:text-pink">
+
+  <!-- =========================
+       1. STICKY NAVIGATION BAR
+  ========================== -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-navy/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Exact Logo Image (No SVG fallback, no onerror replacement, no altered text beside it) -->
+        <a href="#home" data-scroll-target="#home" class="flex items-center shrink-0">
+          <img src="Logo.jpg" alt="Krishva Kid's Logo" style="object-fit: contain; height: 52px; width: auto; border-radius: 50%;" />
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-2 lg:gap-3 text-sm font-semibold text-navy/85">
+          <a href="#home" data-scroll-target="#home" class="nav-link is-active px-3.5 py-2 rounded-full hover:text-pink hover:bg-pink-soft/70 transition-colors">Home</a>
+          <a href="#collections" data-scroll-target="#collections" class="nav-link px-3.5 py-2 rounded-full hover:text-pink hover:bg-pink-soft/70 transition-colors">Collections</a>
+          <a href="#reviews" data-scroll-target="#reviews" class="nav-link px-3.5 py-2 rounded-full hover:text-pink hover:bg-pink-soft/70 transition-colors">Reviews</a>
+          <a href="#visit-us" data-scroll-target="#visit-us" class="nav-link px-3.5 py-2 rounded-full hover:text-pink hover:bg-pink-soft/70 transition-colors">Visit Us</a>
+        </nav>
+
+        <!-- Direct Call Now CTA + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2.5">
+          <a
+            href="tel:+917283923035"
+            class="inline-flex items-center gap-2 bg-pink hover:bg-pink-hover text-white font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all whitespace-nowrap"
+          >
+            <span>Call Now</span>
+          </a>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="md:hidden p-2.5 rounded-xl text-navy hover:bg-pink-soft transition-colors"
+          >
+            <svg id="menuOpenIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg id="menuCloseIcon" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <nav id="mobileMenu" aria-label="Mobile Navigation" class="hidden md:hidden pb-4 pt-2 border-t border-navy/10">
+        <div class="flex flex-col gap-1 font-semibold text-sm">
+          <a href="#home" data-scroll-target="#home" class="nav-link is-active px-4 py-3 rounded-xl hover:bg-pink-soft hover:text-pink transition-colors">Home</a>
+          <a href="#collections" data-scroll-target="#collections" class="nav-link px-4 py-3 rounded-xl hover:bg-pink-soft hover:text-pink transition-colors">Collections</a>
+          <a href="#reviews" data-scroll-target="#reviews" class="nav-link px-4 py-3 rounded-xl hover:bg-pink-soft hover:text-pink transition-colors">Reviews</a>
+          <a href="#visit-us" data-scroll-target="#visit-us" class="nav-link px-4 py-3 rounded-xl hover:bg-pink-soft hover:text-pink transition-colors">Visit Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================
+         2. HERO SECTION (#home)
+    ========================== -->
+    <section id="home" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 bg-gradient-to-b from-white via-cream to-white">
+      <!-- Cheerful Brand Color Blobs -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 bg-pink-soft/90 blob-shape blur-2xl -z-10"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-72 h-72 bg-teal-soft/90 blob-shape blur-2xl -z-10"></div>
+      <div class="pointer-events-none absolute top-1/2 left-1/3 w-48 h-48 bg-sunshine-soft/80 rounded-full blur-3xl -z-10"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Text & Actions -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <!-- Horizontal Brand Banner -->
+            <img src="Krishva Kids.jpg.jpg" alt="Krishva Kid's — Trendy, Comfy, Stylish" style="width: 100%; max-width: 720px; height: auto; border-radius: 16px; display: block; margin: 0 auto 24px;" />
+
+            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-sunshine-soft text-navy border border-sunshine/40 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-5 shadow-sm">
+              <span>Trendy</span>
+              <span class="text-pink">•</span>
+              <span>Comfy</span>
+              <span class="text-teal">•</span>
+              <span>Stylish</span>
+              <span class="hidden sm:inline text-sunshine">|</span>
+              <span class="text-navy/80 font-semibold">5.0 / 5.0 Google Rated</span>
+            </div>
+
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-[1.12] tracking-tight">
+              Dress Them <span class="text-pink">Happy...</span><br />
+              Dress Them <span class="text-teal">Stylish...</span>
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Stylish Clothes for Little Stars — Mota Varachha's favorite kids' fashion destination.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3">
+              <button
+                type="button"
+                data-scroll-target="#collections"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-semibold px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer"
+              >
+                <span>Explore Collections</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+
+              <a
+                href="tel:+917283923035"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-pink hover:bg-pink-hover text-white font-semibold px-6 py-3.5 rounded-full shadow-md transition-all"
+              >
+                <span>Call: +91 7283 923 035</span>
+              </a>
+
+              <button
+                id="heroCopyAddressBtn"
+                type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-teal-soft hover:bg-teal text-teal hover:text-white border border-teal/25 font-semibold px-6 py-3.5 rounded-full transition-all cursor-pointer"
+              >
+                <span>Copy Address</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Logo Showcase Card (Exact Logo.jpg only) -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-navy/10 shadow-lg flex flex-col items-center justify-center text-center">
+              <img src="Logo.jpg" alt="Krishva Kid's Logo" style="object-fit: contain; border-radius: 50%;" class="w-full max-h-72 sm:max-h-80" />
+              <div class="mt-5 pt-4 border-t border-navy/10 w-full flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm font-semibold">
+                <span class="px-3 py-1 rounded-full bg-pink-soft text-pink">Boys &amp; Girls</span>
+                <span class="px-3 py-1 rounded-full bg-purple-soft text-purple">Party &amp; Ethnic</span>
+                <span class="px-3 py-1 rounded-full bg-leaf-soft text-leaf">Comfy Daily Wear</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         3. COLLECTIONS SECTION (#collections)
+    ========================== -->
+    <section id="collections" class="py-16 sm:py-24 bg-white border-y border-navy/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink bg-pink-soft px-3.5 py-1 rounded-full">
+              Our Lineup
+            </span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-3">
+              Shop by Collection
+            </h2>
+            <p class="text-sm sm:text-base text-muted mt-1.5 max-w-xl">
+              Explore all 12 spell-checked kids' wear categories available in-store at Mota Varachha, Surat.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div id="filterTabs" role="tablist" aria-label="Product Categories" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="All" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-navy text-white shadow-sm transition-all cursor-pointer">
+              All
+            </button>
+            <button type="button" data-filter="Boys Wear" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-navy hover:bg-navy/10 transition-all cursor-pointer">
+              Boys Wear
+            </button>
+            <button type="button" data-filter="Girls Wear" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-navy hover:bg-navy/10 transition-all cursor-pointer">
+              Girls Wear
+            </button>
+            <button type="button" data-filter="Party & Ethnic" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-navy hover:bg-navy/10 transition-all cursor-pointer">
+              Party &amp; Ethnic
+            </button>
+            <button type="button" data-filter="Winter & Casual" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-navy hover:bg-navy/10 transition-all cursor-pointer">
+              Winter &amp; Casual
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic 12-Item Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =========================
+         4. WHY PARENTS LOVE US
+    ========================== -->
+    <section id="why-us" class="py-16 sm:py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-teal bg-teal-soft px-3.5 py-1 rounded-full">
+            Trusted by Families
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-3">
+            Why Parents Love Us
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-2">
+            Thoughtfully selected clothing that keeps children happy and makes shopping effortless.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-3xl p-6 border border-navy/10 shadow-sm card-hover">
+            <div class="w-12 h-12 rounded-2xl bg-pink-soft text-pink flex items-center justify-center text-2xl mb-4">🧸</div>
+            <h3 class="font-heading text-xl font-bold text-navy">Soft Premium Fabric</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Gentle, breathable fabrics chosen for kids' sensitive skin during school, play, and festivities.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-navy/10 shadow-sm card-hover">
+            <div class="w-12 h-12 rounded-2xl bg-sunshine-soft text-navy flex items-center justify-center text-2xl mb-4">✨</div>
+            <h3 class="font-heading text-xl font-bold text-navy">Latest Designs</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Fresh seasonal styles, festive gowns, choli sets, and trendy daily pairs updated regularly.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-navy/10 shadow-sm card-hover">
+            <div class="w-12 h-12 rounded-2xl bg-leaf-soft text-leaf flex items-center justify-center text-2xl mb-4">🏷️</div>
+            <h3 class="font-heading text-xl font-bold text-navy">Affordable Pricing</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Honest, family-friendly pricing across everyday outfits and special occasion wear.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-navy/10 shadow-sm card-hover">
+            <div class="w-12 h-12 rounded-2xl bg-purple-soft text-purple flex items-center justify-center text-2xl mb-4">🤝</div>
+            <h3 class="font-heading text-xl font-bold text-navy">Friendly Service</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Warm guidance on sizing, matching sets, and quick phone inquiries before you visit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         5. GOOGLE REVIEWS SECTION (#reviews)
+    ========================== -->
+    <section id="reviews" class="py-16 sm:py-24 bg-white border-y border-navy/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-sunshine bg-sunshine-soft px-3.5 py-1 rounded-full">
+              Verified Feedback
+            </span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-3">
+              Google Customer Reviews
+            </h2>
+          </div>
+
+          <!-- 5.0 / 5.0 Rating Badge -->
+          <div class="inline-flex items-center gap-4 bg-cream rounded-2xl px-5 py-3.5 border border-navy/10 shadow-sm self-start sm:self-auto">
+            <div class="text-3xl font-heading font-bold text-navy">5.0 <span class="text-base font-semibold text-muted">/ 5.0</span></div>
+            <div class="border-l border-navy/15 pl-4">
+              <div class="text-sunshine text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+              <div class="text-xs font-semibold text-muted">3 Google Reviews</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Review 1 -->
+          <article class="bg-cream rounded-3xl p-6 border border-navy/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-heading font-bold text-navy">Anonymous</span>
+                <span class="text-sunshine text-sm" aria-label="5 stars">★★★★★</span>
+              </div>
+              <p class="text-sm text-navy/90 leading-relaxed">
+                મોટા વરાછામાં બાળકોના કપડાં માટે ખૂબ જ સરસ દુકાન! કપડાંની ક્વોલિટી એકદમ સોફ્ટ અને ડિઝાઇન લેટેસ્ટ છે. વાજબી ભાવ અને ઉત્તમ સર્વિસ. બાળકો માટે શોપિંગ કરવી હોય તો એકવાર જરૂર મુલાકાત લેવા જેવી છે!
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-navy/10 text-xs text-muted">
+              <span class="font-semibold text-navy">Krishva Kid's (owner):</span> Aabhar 🙏🏻🙏🏻
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="bg-cream rounded-3xl p-6 border border-navy/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-heading font-bold text-navy">Hadiya Jasmin</span>
+                <span class="text-sunshine text-sm" aria-label="5 stars">★★★★★</span>
+              </div>
+              <p class="text-sm text-navy/90 leading-relaxed">
+                Very good👍
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-navy/10 text-xs text-muted">
+              <span class="font-semibold text-navy">Krishva Kid's (owner):</span> Glad that you like it! Thanks for visit
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="bg-cream rounded-3xl p-6 border border-navy/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-heading font-bold text-navy">JASMIN HADIYA</span>
+                <span class="text-sunshine text-sm" aria-label="5 stars">★★★★★</span>
+              </div>
+              <p class="text-sm text-navy/90 leading-relaxed">
+                5-star customer rating on Google.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-navy/10 text-xs text-muted">
+              <span class="font-semibold text-navy">Krishva Kid's (owner):</span> Thanks
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         6. STORE INFO & LOCATION (#visit-us)
+    ========================== -->
+    <section id="visit-us" class="py-16 sm:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-navy/10 shadow-md grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink bg-pink-soft px-3.5 py-1 rounded-full">
+              Visit Our Store
+            </span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-navy">
+              Krishva Kid's — Mota Varachha
+            </h2>
+
+            <div class="space-y-4 text-sm sm:text-base text-navy/90">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-muted">Address</div>
+                <p id="storeAddressText" class="font-semibold text-navy mt-0.5">
+                  G89-90, Prime Arcade, Nr. Lajamni Chowk, Mota Varachha, Surat, Gujarat.
+                </p>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-muted">Phone Numbers</div>
+                <div class="flex flex-wrap gap-4 mt-1 font-semibold">
+                  <a href="tel:+917283923035" class="text-pink hover:underline">+91 7283 923 035</a>
+                  <span class="text-navy/30">|</span>
+                  <a href="tel:+918980270585" class="text-teal hover:underline">+91 89802 70585</a>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-muted">Opening Hours</div>
+                <ul class="mt-1 space-y-1 text-navy/90">
+                  <li><strong class="text-navy">Monday – Friday:</strong> 10:00 AM – 10:00 PM</li>
+                  <li><strong class="text-navy">Saturday – Sunday:</strong> 10:00 AM – 11:00 PM</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-3.5 bg-cream rounded-3xl p-6 border border-navy/10">
+            <h3 class="font-heading text-xl font-bold text-navy">Quick Actions</h3>
+
+            <button
+              id="copyAddressBtn"
+              type="button"
+              class="w-full inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-semibold px-5 py-3.5 rounded-2xl transition-all cursor-pointer"
+            >
+              <span id="copyBtnText">Copy Address</span>
+            </button>
+
+            <a
+              href="https://www.instagram.com/krishvakids"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 bg-pink hover:bg-pink-hover text-white font-semibold px-5 py-3.5 rounded-2xl transition-all"
+            >
+              <span>Follow @krishvakids on Instagram</span>
+            </a>
+
+            <a
+              href="tel:+917283923035"
+              class="w-full inline-flex items-center justify-center gap-2 bg-teal hover:bg-teal/90 text-white font-semibold px-5 py-3.5 rounded-2xl transition-all"
+            >
+              <span>Call +91 7283 923 035</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       7. FOOTER
+  ========================== -->
+  <footer class="bg-navy text-white/90 py-12 border-t-4 border-pink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col items-center md:items-start text-center md:text-left">
+          <div class="bg-white rounded-full p-2 inline-block mb-3 shadow-sm">
+            <img src="Logo.jpg" alt="Krishva Kid's Logo" style="object-fit: contain; height: 72px; width: auto; border-radius: 50%;" />
+          </div>
+          <p class="text-sm font-semibold text-white">Stylish Clothes for Little Stars</p>
+          <p class="text-xs sm:text-sm text-white/75 mt-1">
+            G89-90, Prime Arcade, Nr. Lajamni Chowk, Mota Varachha, Surat, Gujarat.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 text-sm font-semibold">
+          <a
+            href="https://www.instagram.com/krishvakids"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-full bg-pink hover:bg-pink-hover text-white transition-colors"
+          >
+            @krishvakids
+          </a>
+          <button type="button" data-scroll-target="#home" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer">Home</button>
+          <button type="button" data-scroll-target="#collections" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer">Collections</button>
+          <button type="button" data-scroll-target="#reviews" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer">Reviews</button>
+          <button type="button" data-scroll-target="#visit-us" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer">Visit Us</button>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/15 text-center text-xs text-white/65">
+        &copy; <span id="yearSpan">2026</span> Krishva Kid's. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-navy text-white font-semibold text-sm px-5 py-3 rounded-full shadow-xl border border-white/15">
+    Address copied to clipboard!
+  </div>
+
+  <!-- =========================
+       INTERACTIVE SCRIPTS
+  ========================== -->
+  <script>
+    (function () {
+      // Exact spell-checked 12-item product lineup
+      const products = [
+        { title: "Shirts", categories: ["Boys Wear"], badge: "Boys Wear", description: "Smart, breathable cotton shirts for school days, outings, and family functions.", bg: "bg-navy/5", badgeClass: "bg-navy/10 text-navy", icon: "👔" },
+        { title: "T-Shirts", categories: ["Boys Wear", "Winter & Casual"], badge: "Boys Wear / Casual", description: "Super-soft everyday tees with fun prints and comfy stretch for active play.", bg: "bg-teal-soft", badgeClass: "bg-teal/15 text-teal", icon: "👕" },
+        { title: "Boys' Pair", categories: ["Boys Wear"], badge: "Boys Wear", description: "Matching top-and-bottom sets crafted for effortless style and all-day comfort.", bg: "bg-navy/5", badgeClass: "bg-navy/10 text-navy", icon: "🩳" },
+        { title: "Girls' Pair", categories: ["Girls Wear"], badge: "Girls Wear", description: "Trendy co-ord sets and cute matching pairs made in soft, gentle fabrics.", bg: "bg-pink-soft", badgeClass: "bg-pink/15 text-pink", icon: "🎀" },
+        { title: "Jeans", categories: ["Boys Wear", "Winter & Casual"], badge: "Boys Wear / Casual", description: "Durable, flexible-fit denim jeans with soft waistbands built for kids on the move.", bg: "bg-navy/5", badgeClass: "bg-navy/10 text-navy", icon: "👖" },
+        { title: "Choli", categories: ["Girls Wear", "Party & Ethnic"], badge: "Girls Wear / Party & Ethnic", description: "Charming traditional choli outfits crafted to keep little girls festive and comfortable.", bg: "bg-purple-soft", badgeClass: "bg-purple/15 text-purple", icon: "🌸" },
+        { title: "Frocks", categories: ["Girls Wear"], badge: "Girls Wear", description: "Twirl-worthy cotton and party frocks in vibrant colors and latest patterns.", bg: "bg-pink-soft", badgeClass: "bg-pink/15 text-pink", icon: "👗" },
+        { title: "Party Wear", categories: ["Party & Ethnic"], badge: "Party & Ethnic", description: "Show-stopping outfits designed to make your little star shine at every birthday and event.", bg: "bg-sunshine-soft", badgeClass: "bg-sunshine/25 text-navy", icon: "✨" },
+        { title: "Sharara Gown", categories: ["Girls Wear", "Party & Ethnic"], badge: "Girls Wear / Party & Ethnic", description: "Graceful, festive sharara gowns with rich detailing and soft inner lining for joyful wear.", bg: "bg-purple-soft", badgeClass: "bg-purple/15 text-purple", icon: "👑" },
+        { title: "Sweatshirts", categories: ["Winter & Casual"], badge: "Winter & Casual", description: "Cozy, warm fleece sweatshirts in cheerful colors perfect for cool evenings.", bg: "bg-leaf-soft", badgeClass: "bg-leaf/20 text-navy", icon: "🧥" },
+        { title: "Hoodies", categories: ["Winter & Casual"], badge: "Winter & Casual", description: "Snug, stylish hooded pullovers keeping kids warm and trendy all season.", bg: "bg-teal-soft", badgeClass: "bg-teal/15 text-teal", icon: "🧢" },
+        { title: "Trousers", categories: ["Boys Wear", "Winter & Casual"], badge: "Boys Wear / Casual", description: "Versatile, relaxed-fit trousers for comfortable daily wear and travel.", bg: "bg-leaf-soft", badgeClass: "bg-leaf/20 text-navy", icon: "🧷" }
+      ];
+
+      const productGrid = document.getElementById("productGrid");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const header = document.getElementById("siteHeader");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuOpenIcon = document.getElementById("menuOpenIcon");
+      const menuCloseIcon = document.getElementById("menuCloseIcon");
+
+      function renderProducts(filter) {
+        const selected = filter || "All";
+        const filtered = selected === "All"
+          ? products
+          : products.filter(function (item) {
+              return item.categories.indexOf(selected) !== -1;
+            });
+
+        productGrid.innerHTML = filtered.map(function (item) {
+          return (
+            '<article class="bg-cream rounded-3xl p-5 border border-navy/10 shadow-sm flex flex-col justify-between card-hover animate-fade-up">' +
+              '<div>' +
+                '<div class="w-full aspect-[4/3] ' + item.bg + ' rounded-2xl flex items-center justify-center text-5xl mb-4">' +
+                  '<span aria-hidden="true">' + item.icon + '</span>' +
+                '</div>' +
+                '<span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ' + item.badgeClass + '">' +
+                  item.badge +
+                '</span>' +
+                '<h3 class="font-heading text-xl font-bold text-navy mt-2 leading-snug">' +
+                  item.title +
+                '</h3>' +
+                '<p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">' +
+                  item.description +
+                '</p>' +
+              '</div>' +
+              '<a href="tel:+917283923035" class="mt-5 w-full inline-flex items-center justify-center bg-white hover:bg-pink text-pink hover:text-white border-2 border-pink/30 hover:border-pink font-semibold text-sm py-2.5 rounded-2xl transition-all">' +
+                'Call to Inquire' +
+              '</a>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      // Interactive category filtering
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) {
+            b.classList.remove("bg-navy", "text-white", "shadow-sm");
+            b.classList.add("bg-cream-dark", "text-navy");
+          });
+          btn.classList.add("bg-navy", "text-white", "shadow-sm");
+          btn.classList.remove("bg-cream-dark", "text-navy");
+          renderProducts(btn.getAttribute("data-filter"));
+        });
+      });
+
+      // Iframe-safe smooth scrolling & active navigation state
+      function setActiveNav(targetSelector) {
+        document.querySelectorAll(".nav-link").forEach(function (link) {
+          const isMatch = link.getAttribute("data-scroll-target") === targetSelector;
+          link.classList.toggle("is-active", isMatch);
+        });
+      }
+
+      function scrollToSection(targetSelector) {
+        const targetEl = document.querySelector(targetSelector);
+        if (!targetEl) return;
+
+        try {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (e) {
+          const headerHeight = header ? header.offsetHeight : 80;
+          const targetTop = targetEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - headerHeight;
+          window.scrollTo(0, Math.max(0, targetTop));
+        }
+
+        setActiveNav(targetSelector);
+      }
+
+      document.querySelectorAll("[data-scroll-target]").forEach(function (trigger) {
+        trigger.addEventListener("click", function (event) {
+          const selector = trigger.getAttribute("data-scroll-target");
+          if (!selector) return;
+          event.preventDefault();
+          scrollToSection(selector);
+
+          if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
+            mobileMenu.classList.add("hidden");
+            menuOpenIcon.classList.remove("hidden");
+            menuCloseIcon.classList.add("hidden");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+
+      // Active navigation link highlighting on scroll
+      const sectionIds = ["#home", "#collections", "#reviews", "#visit-us"];
+      function updateActiveOnScroll() {
+        const headerOffset = (header ? header.offsetHeight : 80) + 52;
+        const scrollPos = (window.scrollY || window.pageYOffset || 0) + headerOffset;
+        let current = "#home";
+
+        sectionIds.forEach(function (id) {
+          const el = document.querySelector(id);
+          if (el && el.offsetTop <= scrollPos) {
+            current = id;
+          }
+        });
+
+        setActiveNav(current);
+      }
+
+      window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
+
+      // Mobile menu toggle
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", function () {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          menuOpenIcon.classList.toggle("hidden", !isHidden);
+          menuCloseIcon.classList.toggle("hidden", isHidden);
+          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+      }
+
+      // Copy address with toast notification
+      const storeAddress = "G89-90, Prime Arcade, Nr. Lajamni Chowk, Mota Varachha, Surat, Gujarat.";
+      const toast = document.getElementById("toast");
+      const copyBtnText = document.getElementById("copyBtnText");
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add("hidden");
+        }, 2500);
+      }
+
+      function copyStoreAddress() {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = storeAddress;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand("copy");
+          if (copyBtnText) copyBtnText.textContent = "Address Copied!";
+          showToast("Address copied: G89-90, Prime Arcade, Mota Varachha!");
+          setTimeout(function () {
+            if (copyBtnText) copyBtnText.textContent = "Copy Address";
+          }, 2200);
+        } catch (err) {
+          showToast("Please copy the address manually.");
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      const heroCopyBtn = document.getElementById("heroCopyAddressBtn");
+      const copyAddressBtn = document.getElementById("copyAddressBtn");
+      if (heroCopyBtn) heroCopyBtn.addEventListener("click", copyStoreAddress);
+      if (copyAddressBtn) copyAddressBtn.addEventListener("click", copyStoreAddress);
+
+      // Initial render
+      renderProducts("All");
+      updateActiveOnScroll();
+    })();
+  </script>
+</body>
+</html>
